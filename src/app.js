@@ -32,11 +32,11 @@ deck.shuffle()
 
 const andreas = new Player('Andreas', 17)
 
-const randomCard1 = deck.deal()
-const randomCard2 = deck.deal()
 
-andreas.addToHand(randomCard1)
-andreas.addToHand(randomCard2)
+andreas.addToHand(deck.deal())
+andreas.addToHand(deck.deal())
+andreas.addToHand(deck.deal())
+andreas.addToHand(deck.deal())
 
 console.log(andreas.toString())
 andreas.discardHand()

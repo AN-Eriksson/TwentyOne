@@ -49,10 +49,12 @@ export class Player {
   /**
    * Checks if the player can hit.
    *
+   * The player can hit if the value of the hand is less than the stand value.
+   *
    * @returns {boolean} - True if the player can hit, otherwise False.
    */
   get canHit () {
-    return true
+    return this.valueOf() < this.#standValue
   }
 
   /**
@@ -61,7 +63,7 @@ export class Player {
    * @returns {boolean} - True if the player is busted, otherwise False.
    */
   get isBusted () {
-    return true
+    return this.valueOf() > 21
   }
 
   /**
@@ -70,7 +72,7 @@ export class Player {
    * @returns {boolean} - True if the player is a natural winner, otherwise False.
    */
   get isNaturalWinner () {
-    return true
+    return this.valueOf() === 21
   }
 
   /**
