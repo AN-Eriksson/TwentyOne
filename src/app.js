@@ -30,14 +30,9 @@ import { Player } from './Player.js'
 const deck = new Deck()
 deck.shuffle()
 
-const andreas = new Player('Andreas', 17)
+const andreas = new Player('Andreas', 19)
 
-
-andreas.addToHand(deck.deal())
-andreas.addToHand(deck.deal())
-andreas.addToHand(deck.deal())
-andreas.addToHand(deck.deal())
-
-console.log(andreas.toString())
-andreas.discardHand()
-console.log(andreas.toString())
+while (andreas.canHit && !andreas.isBusted && !andreas.isNaturalWinner) {
+  andreas.addToHand(deck.deal())
+  console.log(andreas.toString())
+}
