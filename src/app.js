@@ -25,19 +25,17 @@ import { Deck } from './Deck.js'
 
 // TEST AREA
 
+import { Player } from './Player.js'
+
 const deck = new Deck()
-console.log(deck.toString(), '\n')
-
 deck.shuffle()
-console.log(deck.toString(), '\n')
 
-const drawnCard1 = deck.deal()
-const drawnCard2 = deck.deal()
-const drawnCard3 = deck.deal()
+const andreas = new Player('Andreas', 17)
 
+const randomCard1 = deck.deal()
+const randomCard2 = deck.deal()
 
-console.log(drawnCard1)
-console.log(drawnCard2)
-console.log(drawnCard3)
+andreas.addToHand(randomCard1)
+andreas.addToHand(randomCard2)
 
-console.log(deck.toString(), '\n')
+console.log(andreas.valueOf())

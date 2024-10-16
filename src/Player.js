@@ -55,4 +55,44 @@ export class Player {
   get isBusted () {
     return true
   }
+
+  /**
+   * Checks if the player is a natural winner (the value of the hand is exactly 21).
+   *
+   * @returns {boolean} - True if the player is a natural winner, otherwise False.
+   */
+  get isNaturalWinner () {
+    return true
+  }
+
+  /**
+   * Returns the players nickname.
+   *
+   * @returns {string} - The players nickname.
+   */
+  get nickname () {
+    return this.#nickname
+  }
+
+  /**
+   * Add a card to the players hand.
+   *
+   * @param {PlayingCard} card - The card to add to the players hand.
+   */
+  addToHand (card) {
+    this.#hand.push(card)
+  }
+
+  //   discardHand ()
+
+  //   toString ()
+
+  /**
+   * Returns the value of the players hand.
+   *
+   * @returns {number} - The value of the players hand.
+   */
+  valueOf () {
+    return this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue)
+  }
 }
