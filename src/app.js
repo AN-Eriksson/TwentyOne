@@ -38,4 +38,6 @@ const randomCard2 = deck.deal()
 andreas.addToHand(randomCard1)
 andreas.addToHand(randomCard2)
 
-console.log(andreas.valueOf())
+console.log(andreas.toString())
+andreas.discardHand()
+console.log(andreas.toString())

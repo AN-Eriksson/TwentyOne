@@ -91,9 +91,23 @@ export class Player {
     this.#hand.push(card)
   }
 
-  //   discardHand ()
+  /**
+   * Discards the players hand.
+   *
+   * @returns {PlayingCard[]} - The discarded hand.
+   */
+  discardHand () {
+    return this.#hand.splice(0, this.#hand.length)
+  }
 
-  //   toString ()
+  /**
+   * Returns a string representing the the players nickname, the players hand and its value.
+   *
+   * @returns {string} - A string representation of the object.
+   */
+  toString () {
+    return `Player: ${this.#nickname} - Hand: ${this.#hand.join(' ')} - Value: ${this.valueOf()}`
+  }
 
   /**
    * Returns the value of the players hand.
@@ -101,6 +115,10 @@ export class Player {
    * @returns {number} - The value of the players hand.
    */
   valueOf () {
-    return this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue)
+    if (this.#hand.length === 0) {
+      return '-'
+    } else {
+      return this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue)
+    }
   }
 }
