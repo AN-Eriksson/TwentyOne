@@ -3,7 +3,7 @@
  * @module src/Deck
  * @author Johan Leitet <johan.leitet@lnu.se>
  * @author Mats Loock <mats.loock@lnu.se>
- * @author // TODO: YOUR NAME <YOUR EMAIL>
+ * @author Andreas Eriksson <ae225ak@student.lnu.se>
  * @version 2.0.0
  */
 
@@ -31,6 +31,15 @@ export class Deck {
         this.#playingCards.push(new PlayingCard(rank, suit))
       }
     }
+  }
+
+  /**
+   * Deals the top/last card from the deck.
+   *
+   * @returns {PlayingCard} - The top/last card from the deck
+   */
+  deal () {
+    return this.#playingCards.pop()
   }
 
   /**

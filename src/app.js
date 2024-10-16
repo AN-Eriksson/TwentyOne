@@ -11,7 +11,7 @@
 
 import { Deck } from './Deck.js'
 
-try {
+/* try {
   // Create a deck, view its 52 playing cards,...
   const deck = new Deck()
   console.log(deck.toString(), '\n')
@@ -21,4 +21,23 @@ try {
   console.log(deck.toString(), '\n')
 } catch (e) {
   console.error(e.message)
-}
+} */
+
+// TEST AREA
+
+const deck = new Deck()
+console.log(deck.toString(), '\n')
+
+deck.shuffle()
+console.log(deck.toString(), '\n')
+
+const drawnCard1 = deck.deal()
+const drawnCard2 = deck.deal()
+const drawnCard3 = deck.deal()
+
+
+console.log(drawnCard1)
+console.log(drawnCard2)
+console.log(drawnCard3)
+
+console.log(deck.toString(), '\n')
