@@ -106,7 +106,15 @@ export class Player {
    * @returns {string} - A string representation of the object.
    */
   toString () {
-    return `Player: ${this.#nickname} - Hand: ${this.#hand.join(' ')} - Value: ${this.valueOf()}`
+    let returnString = `Player: ${this.#nickname} - Hand: ${this.#hand.join(' ')}`
+
+    if (this.valueOf() === 0) {
+      returnString += ' - Value: -'
+    } else {
+      returnString += ` - Value: ${this.valueOf()}`
+    }
+
+    return returnString
   }
 
   /**
@@ -115,10 +123,6 @@ export class Player {
    * @returns {number} - The value of the players hand.
    */
   valueOf () {
-    if (this.#hand.length === 0) {
-      return '-'
-    } else {
-      return this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue)
-    }
+    return this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue, 0)
   }
 }
