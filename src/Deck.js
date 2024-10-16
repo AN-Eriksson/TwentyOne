@@ -34,6 +34,17 @@ export class Deck {
   }
 
   /**
+   * Adds playing cards to the deck.
+   *
+   * @param {PlayingCards[]} cards - The playing cards to add to the deck.
+   */
+  add (cards) {
+    for (const card of cards) {
+      this.#playingCards.push(card)
+    }
+  }
+
+  /**
    * Deals the top/last card from the deck.
    *
    * @returns {PlayingCard} - The top/last card from the deck

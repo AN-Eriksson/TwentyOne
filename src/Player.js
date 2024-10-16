@@ -1,3 +1,10 @@
+/**
+ * @file Module for the class Player.
+ * @module src/Player
+ * @author Andreas Eriksson <ae225ak@student.lnu.se>
+ * @version 1.0.0
+ */
+
 import { PlayingCard } from './PlayingCard.js'
 
 /**
@@ -11,7 +18,7 @@ export class Player {
    *
    * @type {PlayingCard[]}
    */
-  #hand = []
+  #hand
 
   /**
    * The players nickname.
@@ -36,6 +43,7 @@ export class Player {
   constructor (nickname, standValue = 14) {
     this.#nickname = nickname
     this.#standValue = standValue
+    this.#hand = []
   }
 
   /**
