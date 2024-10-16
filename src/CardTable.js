@@ -15,9 +15,32 @@ import { Player } from './Player.js'
  * @type {CardTable}
  */
 export class CardTable {
+  /**
+   * The dealer.
+   *
+   * @type {Player}
+   */
   #dealer
+
+  /**
+   * The deck of cards.
+   *
+   * @type {Deck}
+   */
   #deck
+
+  /**
+   * The discard pile.
+   *
+   * @type {PlayingCard[]}
+   */
   #discardPile
+
+  /**
+   * The players at the table.
+   *
+   * @type {Player[]}
+   */
   #players
 
   /**
