@@ -48,7 +48,7 @@ export class CardTable {
    *
    * @param {number} numberOfPlayers - The number of players at the table.
    */
-  constructor (numberOfPlayers) {
+  constructor (numberOfPlayers = 3) {
     this.#dealer = new Player('Dealer', 16)
     this.#deck = new Deck()
     this.#discardPile = []
@@ -114,6 +114,19 @@ export class CardTable {
     }
   }
 
-  // playRounds (numberOfRounds)
-  //
+  /**
+   *
+   * @param numberOfRounds
+   */
+  playRounds (numberOfRounds = 3) {
+    this.#players.forEach(player => {
+      player.addToHand(this.deal())
+      console.log(player.toString())
+    })
+
+    // Player vs dealer
+    this.playOut(this.#dealer, this.#players[0])
+    console.log(this.#players[0].toString())
+    console.log(this.#dealer.toString())
+  }
 }
