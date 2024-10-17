@@ -91,23 +91,27 @@ export class CardTable {
   }
 
   /**
-   * Plays one round of the game.
+   * One round player vs dealer.
    *
    * @param {Player} dealer - The dealer.
-   * @param {Player} Player - The Player.
+   * @param {Player} player - The Player.
    */
-  playOut (dealer, Player) {
-    // Players each get a first card.
+  playOut (dealer, player) {
+    while (player.canHit) {
+      player.addToHand(this.deal())
 
-    // Player1 take turns hitting until they stand, bust or win naturally.
-    // If player stands, dealer hits until they stand, bust or win naturally.
-    // If dealer stands, compare hands and determine winner.
+      if (player.isBusted || player.isNaturalWinner) {
+        break
+      }
+    }
 
-    // Player2....
+    while (dealer.canHit) {
+      dealer.addToHand(this.deal())
 
-    // If deck length becomes one, shuffle discard pile + last card and add to deck.
-
-    //
+      if (dealer.isBusted || dealer.isNaturalWinner) {
+        break
+      }
+    }
   }
 
   // playRounds (numberOfRounds)

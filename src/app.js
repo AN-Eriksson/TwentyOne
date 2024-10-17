@@ -38,7 +38,12 @@ while (andreas.canHit && !andreas.isBusted && !andreas.isNaturalWinner) {
 }
  */
 
-
 import { CardTable } from './CardTable.js'
+import { Player } from './Player.js'
 
 const cardTable = new CardTable(4)
+
+const player1 = new Player('Player1', 19)
+const dealer = new Player('Dealer', 16)
+
+cardTable.playOut(dealer, player1)
