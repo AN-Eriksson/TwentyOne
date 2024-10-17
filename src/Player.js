@@ -67,7 +67,7 @@ export class Player {
   }
 
   /**
-   * Checks if the player is a natural winner (the value of the hand is exactly 21).
+   * Checks if the player is a natural winner. For a natural win the player must have a hand value of 21 or have a * hand with 5 cards without being busted.
    *
    * @returns {boolean} - True if the player is a natural winner, otherwise False.
    */
