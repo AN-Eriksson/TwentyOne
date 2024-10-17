@@ -97,30 +97,39 @@ export class CardTable {
    * @param {Player} player - The Player.
    */
   playOut (dealer, player) {
+    // Counters for the number of cards on hand for the player and dealer.
+    let playerCardsOnHand = 1
+    let dealerCardsOnHand = 0
+
+    // Flag to determine if the dealer should hit.
+    let dealerShouldHit = true
+
     while (player.canHit) {
       player.addToHand(this.deal())
+      playerCardsOnHand++
 
-      if (player.isBusted || player.isNaturalWinner) {
+      if (player.isBusted || player.isNaturalWinner || playerCardsOnHand === 5) {
+        dealerShouldHit = false
         break
       }
     }
 
-    while (dealer.canHit) {
-      // If the player is busted the round is over and the dealer should not hit.
-      if (player.isBusted) {
-        break
-      }
-      dealer.addToHand(this.deal())
+    if (dealerShouldHit) {
+      while (dealer.canHit) {
+        dealer.addToHand(this.deal())
+        dealerCardsOnHand++
 
-      if (dealer.isBusted || dealer.isNaturalWinner) {
-        break
+        if (dealer.isBusted || dealer.isNaturalWinner || dealerCardsOnHand === 5) {
+          break
+        }
       }
     }
   }
 
   /**
+   * Plays a number of rounds.
    *
-   * @param numberOfRounds
+   * @param {number} numberOfRounds - The number of rounds to play.
    */
   playRounds (numberOfRounds = 3) {
     for (let i = 0; i < numberOfRounds; i++) {
@@ -149,9 +158,16 @@ export class CardTable {
           winner = this.#dealer
         }
 
-        // If winner is still undecided, compare hands
+        // If player has not busted or naturally won, check if dealer did not hit - if so, player has 5 cards on hand and wins
+
         if (!winner) {
-          winner = this.compareHands(this.#dealer, player)
+          if (this.#dealer.valueOf() === 0) {
+            winner = player
+
+            // Else, compare hands
+          } else {
+            winner = this.compareHands(this.#dealer, player)
+          }
         }
 
         // Format and print the result
@@ -161,7 +177,6 @@ export class CardTable {
 
         if (player.isBusted) {
           playerReturnString += ' - BUSTED!'
-          // dealerReturnString = `${this.#dealer.nickname}: -`
         }
 
         if (this.#dealer.isBusted) {
