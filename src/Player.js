@@ -108,12 +108,13 @@ export class Player {
    * @returns {string} - A string representation of the object.
    */
   toString () {
-    let returnString = `Player: ${this.#nickname} - Hand: ${this.#hand.join(' ')}`
+    let returnString = `${this.#nickname}: `
 
-    if (this.valueOf() === 0) {
-      returnString += ' - Value: -'
+    // If the player has a hand, display the hand and its value, otherwise display a dash.
+    if (this.valueOf() !== 0) {
+      returnString += `Hand: ${this.#hand.join(' ')} - Value: ${this.valueOf()}`
     } else {
-      returnString += ` - Value: ${this.valueOf()}`
+      returnString += '-'
     }
 
     return returnString

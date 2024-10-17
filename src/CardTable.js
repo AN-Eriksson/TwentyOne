@@ -161,7 +161,7 @@ export class CardTable {
 
         if (player.isBusted) {
           playerReturnString += ' - BUSTED!'
-          dealerReturnString = `${this.#dealer.nickname}: -`
+          // dealerReturnString = `${this.#dealer.nickname}: -`
         }
 
         if (this.#dealer.isBusted) {
