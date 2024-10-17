@@ -97,18 +97,13 @@ export class CardTable {
    * @param {Player} player - The Player.
    */
   playOut (dealer, player) {
-    // Counters for the number of cards on hand for the player and dealer.
-    let playerCardsOnHand = 1
-    let dealerCardsOnHand = 0
-
-    // Flag to determine if the dealer should hit.
+    // Flag to determine if the dealer should hit. No need to hit if player is busted or has a natural win.
     let dealerShouldHit = true
 
     while (player.canHit) {
       player.addToHand(this.deal())
-      playerCardsOnHand++
 
-      if (player.isBusted || player.isNaturalWinner || playerCardsOnHand === 5) {
+      if (player.isBusted || player.isNaturalWinner) {
         dealerShouldHit = false
         break
       }
@@ -117,9 +112,8 @@ export class CardTable {
     if (dealerShouldHit) {
       while (dealer.canHit) {
         dealer.addToHand(this.deal())
-        dealerCardsOnHand++
 
-        if (dealer.isBusted || dealer.isNaturalWinner || dealerCardsOnHand === 5) {
+        if (dealer.isBusted || dealer.isNaturalWinner) {
           break
         }
       }
