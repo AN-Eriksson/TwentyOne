@@ -104,10 +104,21 @@ export class CardTable {
    * @param {Player} player - The Player.
    */
   playOut (dealer, player) {
+    /**
+     * Function to refill the deck if it only has one card left.
+     */
+    const handleDeckRefill = () => {
+      if (this.#deck.toString().length === 1) {
+        this.#deck.add(this.#discardPile)
+        this.#deck.shuffle()
+      }
+    }
+
     // Flag to determine if the dealer should hit. No need to hit if player is busted or has a natural win.
     let dealerShouldHit = true
 
     while (player.canHit) {
+      handleDeckRefill()
       player.addToHand(this.deal())
 
       if (player.isBusted || player.isNaturalWinner) {
@@ -118,6 +129,7 @@ export class CardTable {
 
     if (dealerShouldHit) {
       while (dealer.canHit) {
+        handleDeckRefill()
         dealer.addToHand(this.deal())
 
         if (dealer.isBusted || dealer.isNaturalWinner) {
@@ -135,8 +147,7 @@ export class CardTable {
   playRounds (numberOfRounds = 3) {
     for (let i = 0; i < numberOfRounds; i++) {
       console.log(`Round #${i + 1}`)
-      // Shuffle the deck
-      this.#deck.shuffle()
+
       // Every player gets a card
       this.#players.forEach(player => {
         player.addToHand(this.deal())
@@ -159,16 +170,10 @@ export class CardTable {
           winner = this.#dealer
         }
 
-        // If player has not busted or naturally won, check if dealer did not hit - if so, player has 5 cards on hand and wins
+        // If no one has won naturally or busted, compare the hands
 
         if (!winner) {
-          if (this.#dealer.valueOf() === 0) {
-            winner = player
-
-            // Else, compare hands
-          } else {
-            winner = this.compareHands(this.#dealer, player)
-          }
+          winner = this.compareHands(this.#dealer, player)
         }
 
         // Format and print the result
@@ -189,8 +194,8 @@ export class CardTable {
         console.log(`Winner: ${winner.nickname}`)
 
         // Discard the hands
-        this.#discardPile.push(player.discardHand())
-        this.#discardPile.push(this.#dealer.discardHand())
+        this.#discardPile.push(...player.discardHand())
+        this.#discardPile.push(...this.#dealer.discardHand())
       })
     }
   }
