@@ -72,7 +72,7 @@ export class Player {
    * @returns {boolean} - True if the player is a natural winner, otherwise False.
    */
   get isNaturalWinner () {
-    return this.valueOf() === 21
+    return (this.valueOf() === 21) || (this.#hand.length === 5 && !this.isBusted())
   }
 
   /**
