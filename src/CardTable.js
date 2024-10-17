@@ -133,7 +133,6 @@ export class CardTable {
         this.playOut(this.#dealer, player)
 
         // Decide who wins
-        /// ////////////////////////////////////////
         let winner
 
         if (player.isNaturalWinner) {
@@ -145,10 +144,30 @@ export class CardTable {
         } else if (this.#dealer.isNaturalWinner) {
           winner = this.#dealer
         }
-        /// ////////////////////////////////////////////
-        console.log(player.toString())
-        console.log(this.#dealer.toString())
+
+        // If winner is still undecided, compare hands
+        if (!winner) {
+          winner = this.compareHands(this.#dealer, player)
+        }
+
+        let playerReturnString = player.toString()
+        let dealerReturnString = this.#dealer.toString()
+
+        if (player.isBusted) {
+          playerReturnString += ' - TJOCK'
+        }
+
+        if (this.#dealer.isBusted) {
+          dealerReturnString += ' - TJOCK'
+        }
+
+        console.log(playerReturnString)
+        console.log(dealerReturnString)
         console.log(`Winner: ${winner.nickname}`)
+
+        // Discard the hands
+        this.#discardPile.push(player.discardHand())
+        this.#discardPile.push(this.#dealer.discardHand())
       })
     }
   }
