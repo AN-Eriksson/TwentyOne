@@ -106,6 +106,10 @@ export class CardTable {
     }
 
     while (dealer.canHit) {
+      // If the player is busted the round is over and the dealer should not hit.
+      if (player.isBusted) {
+        break
+      }
       dealer.addToHand(this.deal())
 
       if (dealer.isBusted || dealer.isNaturalWinner) {
@@ -150,15 +154,18 @@ export class CardTable {
           winner = this.compareHands(this.#dealer, player)
         }
 
+        // Format and print the result
+
         let playerReturnString = player.toString()
         let dealerReturnString = this.#dealer.toString()
 
         if (player.isBusted) {
-          playerReturnString += ' - TJOCK'
+          playerReturnString += ' - BUSTED!'
+          dealerReturnString = `${this.#dealer.nickname}: -`
         }
 
         if (this.#dealer.isBusted) {
-          dealerReturnString += ' - TJOCK'
+          dealerReturnString += ' - BUSTED'
         }
 
         console.log(playerReturnString)
