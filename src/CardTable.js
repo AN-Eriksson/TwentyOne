@@ -54,10 +54,17 @@ export class CardTable {
     this.#discardPile = []
     this.#players = []
 
-    // Add players to the table.
+    // // Add players to the table.
+    // for (let i = 0; i < numberOfPlayers; i++) {
+    //   this.#players.push(new Player(`Player${i + 1}`, 14))
+    // }
+
+    // Add players to the table with random stand values ranging from 8 to 18.
     for (let i = 0; i < numberOfPlayers; i++) {
-      this.#players.push(new Player(`Player${i + 1}`, 14))
+      this.#players.push(new Player(`Player${i + 1}`, Math.floor(Math.random() * (18 - 8 + 1) + 8)))
     }
+
+    Math.floor(Math.random() * (18 - 8 + 1) + 8)
   }
 
   /**
@@ -174,7 +181,7 @@ export class CardTable {
         }
 
         if (this.#dealer.isBusted) {
-          dealerReturnString += ' - BUSTED'
+          dealerReturnString += ' - BUSTED!'
         }
 
         console.log(playerReturnString)
