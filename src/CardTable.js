@@ -54,4 +54,17 @@ export class CardTable {
     this.#discardPile = []
     this.#players = []
   }
+
+  // compareHands (dealer, Player)
+
+  /**
+   * Deals a card.
+   *
+   * @returns {PlayingCard} - The card that was dealt.
+   */
+  deal () {
+    return this.#deck.deal()
+  }
+  // playOut (dealer, Player)
+  // playRounds (numberOfRounds)
 }
