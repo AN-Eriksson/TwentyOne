@@ -119,14 +119,21 @@ export class CardTable {
    * @param numberOfRounds
    */
   playRounds (numberOfRounds = 3) {
-    this.#players.forEach(player => {
-      player.addToHand(this.deal())
-      console.log(player.toString())
-    })
+    for (let i = 0; i < numberOfRounds; i++) {
+      console.log(`Round #${i + 1}`)
+      // Shuffle the deck
+      this.#deck.shuffle()
+      // Every player gets a card
+      this.#players.forEach(player => {
+        player.addToHand(this.deal())
+      })
 
-    // Player vs dealer
-    this.playOut(this.#dealer, this.#players[0])
-    console.log(this.#players[0].toString())
-    console.log(this.#dealer.toString())
+      // Each player in turn plays against the dealer
+      this.#players.forEach(player => {
+        this.playOut(this.#dealer, player)
+        console.log(player.toString())
+        console.log(this.#dealer.toString())
+      })
+    }
   }
 }

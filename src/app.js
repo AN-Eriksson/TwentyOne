@@ -43,4 +43,4 @@ import { Player } from './Player.js'
 
 const cardTable = new CardTable(4)
 
-cardTable.playRounds(1)
+cardTable.playRounds(2)
