@@ -60,7 +60,26 @@ export class CardTable {
     }
   }
 
-  // compareHands (dealer, Player)
+  /**
+   * Compares the hands of the dealer and the player.
+   *
+   * @param {Player} dealer - The dealer.
+   * @param {Player} player - The Player.
+   * @returns {Player} - The winner.
+   */
+  compareHands (dealer, player) {
+    const dealerValue = dealer.valueOf()
+    const playerValue = player.valueOf()
+    let winner
+
+    // Player wins if they have a higher hand value than the dealer. Dealer wins a draw.
+    if (playerValue > dealerValue) {
+      winner = player
+    } else {
+      winner = dealer
+    }
+    return winner
+  }
 
   /**
    * Deals a card.
