@@ -131,8 +131,24 @@ export class CardTable {
       // Each player in turn plays against the dealer
       this.#players.forEach(player => {
         this.playOut(this.#dealer, player)
+
+        // Decide who wins
+        /// ////////////////////////////////////////
+        let winner
+
+        if (player.isNaturalWinner) {
+          winner = player
+        } else if (player.isBusted) {
+          winner = this.#dealer
+        } else if (this.#dealer.isBusted) {
+          winner = player
+        } else if (this.#dealer.isNaturalWinner) {
+          winner = this.#dealer
+        }
+        /// ////////////////////////////////////////////
         console.log(player.toString())
         console.log(this.#dealer.toString())
+        console.log(`Winner: ${winner.nickname}`)
       })
     }
   }
