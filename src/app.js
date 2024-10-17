@@ -25,7 +25,7 @@ import { Deck } from './Deck.js'
 
 // TEST AREA
 
-import { Player } from './Player.js'
+/* import { Player } from './Player.js'
 
 const deck = new Deck()
 deck.shuffle()
@@ -36,3 +36,9 @@ while (andreas.canHit && !andreas.isBusted && !andreas.isNaturalWinner) {
   andreas.addToHand(deck.deal())
   console.log(andreas.toString())
 }
+ */
+
+
+import { CardTable } from './CardTable.js'
+
+const cardTable = new CardTable(4)

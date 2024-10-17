@@ -53,6 +53,11 @@ export class CardTable {
     this.#deck = new Deck()
     this.#discardPile = []
     this.#players = []
+
+    // Add players to the table.
+    for (let i = 0; i < numberOfPlayers; i++) {
+      this.#players.push(new Player(`Player${i + 1}`, 14))
+    }
   }
 
   // compareHands (dealer, Player)
@@ -65,6 +70,27 @@ export class CardTable {
   deal () {
     return this.#deck.deal()
   }
-  // playOut (dealer, Player)
+
+  /**
+   * Plays one round of the game.
+   *
+   * @param {Player} dealer - The dealer.
+   * @param {Player} Player - The Player.
+   */
+  playOut (dealer, Player) {
+    // Players each get a first card.
+
+    // Player1 take turns hitting until they stand, bust or win naturally.
+    // If player stands, dealer hits until they stand, bust or win naturally.
+    // If dealer stands, compare hands and determine winner.
+
+    // Player2....
+
+    // If deck length becomes one, shuffle discard pile + last card and add to deck.
+
+    //
+  }
+
   // playRounds (numberOfRounds)
+  //
 }
