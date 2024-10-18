@@ -103,8 +103,9 @@ export class CardTable {
      * Function to refill the deck if it only has one card left.
      */
     const handleDeckRefill = () => {
-      if (this.#deck.toString().length == 2) {
-        this.#deck.add(this.#discardPile)
+      if (this.#deck.toString().length === 2) {
+        const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
+        this.#deck.add(cardsToAdd)
         this.#deck.shuffle()
       }
     }
@@ -146,6 +147,9 @@ export class CardTable {
 
       // Every player gets a card
       this.#players.forEach(player => {
+        //
+
+        //
         player.addToHand(this.deal())
       })
 
