@@ -54,11 +54,6 @@ export class CardTable {
     this.#discardPile = []
     this.#players = []
 
-    // // Add players to the table.
-    // for (let i = 0; i < numberOfPlayers; i++) {
-    //   this.#players.push(new Player(`Player${i + 1}`, 14))
-    // }
-
     // Add players to the table with random stand values ranging from 8 to 18.
     for (let i = 0; i < numberOfPlayers; i++) {
       this.#players.push(new Player(`Player${i + 1}`, Math.floor(Math.random() * (18 - 8 + 1) + 8)))
@@ -108,7 +103,7 @@ export class CardTable {
      * Function to refill the deck if it only has one card left.
      */
     const handleDeckRefill = () => {
-      if (this.#deck.toString().length === 1) {
+      if (this.#deck.toString().length == 2) {
         this.#deck.add(this.#discardPile)
         this.#deck.shuffle()
       }
@@ -147,6 +142,7 @@ export class CardTable {
   playRounds (numberOfRounds = 3) {
     for (let i = 0; i < numberOfRounds; i++) {
       console.log(`Round #${i + 1}`)
+      console.log('-----------------------')
 
       // Every player gets a card
       this.#players.forEach(player => {
@@ -196,6 +192,8 @@ export class CardTable {
         // Discard the hands
         this.#discardPile.push(...player.discardHand())
         this.#discardPile.push(...this.#dealer.discardHand())
+
+        console.log('-----------------------')
       })
     }
   }

@@ -43,4 +43,4 @@ import { CardTable } from './CardTable.js'
 
 const cardTable = new CardTable(30)
 
-cardTable.playRounds(1)
+cardTable.playRounds(3)
