@@ -103,7 +103,7 @@ export class CardTable {
      * Function to refill the deck if it only has one card left.
      */
     const handleDeckRefill = () => {
-      if (this.#deck.toString().length === 2) {
+      if (this.#deck.toString().split(' ').length === 1) {
         const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
         this.#deck.add(cardsToAdd)
         this.#deck.shuffle()
@@ -145,11 +145,15 @@ export class CardTable {
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')
 
-      // Every player gets a card
+      // Every player gets a first card
       this.#players.forEach(player => {
-        //
+        // If the deck only has one card left, refill it with the discard pile and shuffle it
+        if (this.#deck.toString().split(' ').length === 1) {
+          const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
+          this.#deck.add(cardsToAdd)
+          this.#deck.shuffle()
+        }
 
-        //
         player.addToHand(this.deal())
       })
 

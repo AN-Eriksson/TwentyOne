@@ -41,6 +41,6 @@ while (andreas.canHit && !andreas.isBusted && !andreas.isNaturalWinner) {
 import { CardTable } from './CardTable.js'
 // import { Player } from './Player.js'
 
-const cardTable = new CardTable(30)
+const cardTable = new CardTable(52)
 
 cardTable.playRounds(3)
