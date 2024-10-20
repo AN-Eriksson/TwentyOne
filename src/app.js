@@ -76,12 +76,14 @@ try {
   const numberOfRounds = validateNumberOfRounds(argNumberOfRounds)
   const numberOfPlayers = validateNumberOfPlayers(argNumberOfPlayers)
 
+  // Create a new CardTable and start the game
   const cardTable = new CardTable(numberOfPlayers)
   cardTable.playRounds(numberOfRounds)
 } catch (error) {
   console.error(error.message)
   process.exitCode = 1
 
+  // Set exit codes for specific errors
   if (error.message === 'The deck is empty!') {
     process.exitCode = 28
   } else if (error.message === 'Number of rounds must be an integer!' || error.message === 'Number of rounds must be between 1 and 5!') {
