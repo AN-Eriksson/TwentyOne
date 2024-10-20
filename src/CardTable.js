@@ -141,8 +141,10 @@ export class CardTable {
    *
    * @param {number} numberOfRounds - The number of rounds to play.
    */
-  playRounds (numberOfRounds = 3) {
-    this.#deck.shuffle() /// ///////////////////////////////?TESTKOD
+  playRounds (numberOfRounds = 1) {
+    // Shuffle the deck before starting the rounds
+    this.#deck.shuffle()
+
     for (let i = 0; i < numberOfRounds; i++) {
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')

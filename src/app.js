@@ -3,13 +3,15 @@
  * @module src/app
  * @author Johan Leitet <johan.leitet@lnu.se>
  * @author Mats Loock <mats.loock@lnu.se>
- * @author // TODO: YOUR NAME <YOUR EMAIL>
+ * @author Andreas Eriksson <ae225ak@student.lnu.se>
  * @version 2.0.0
  */
 
 // TODO: Replace the code below with your own game logic.
 
 import { Deck } from './Deck.js'
+
+import { CardTable } from './CardTable.js'
 
 /* try {
   // Create a deck, view its 52 playing cards,...
@@ -25,22 +27,16 @@ import { Deck } from './Deck.js'
 
 // TEST AREA
 
-/* import { Player } from './Player.js'
+// Handle command line arguments
+const args = process.argv.slice(2)
 
-const deck = new Deck()
-deck.shuffle()
+// [rundor, spelare] = args
+// rundor 1-5
+// spelare 1-7, samt 52
 
-const andreas = new Player('Andreas', 19)
+const numberOfRounds = args[0]
+const numberOfPlayers = args[1]
 
-while (andreas.canHit && !andreas.isBusted && !andreas.isNaturalWinner) {
-  andreas.addToHand(deck.deal())
-  console.log(andreas.toString())
-}
- */
+const cardTable = new CardTable(numberOfPlayers)
 
-import { CardTable } from './CardTable.js'
-// import { Player } from './Player.js'
-
-const cardTable = new CardTable(5)
-
-cardTable.playRounds(10)
+cardTable.playRounds(numberOfRounds)
