@@ -90,7 +90,14 @@ export class CardTable {
    * @returns {PlayingCard} - The card that was dealt.
    */
   deal () {
-    return this.#deck.deal()
+    const dealtCard = this.#deck.deal()
+
+    // If the deck is empty, throw an error
+    if (!dealtCard) {
+      throw new Error('The deck is empty!')
+    }
+
+    return dealtCard
   }
 
   /**
