@@ -64,6 +64,18 @@ if (argNumberOfPlayers || argNumberOfPlayers === 0) {
   numberOfPlayers = argNumberOfPlayers
 }
 
-const cardTable = new CardTable(numberOfPlayers)
+// const cardTable = new CardTable(numberOfPlayers)
+// cardTable.playRounds(numberOfRounds)
 
-cardTable.playRounds(numberOfRounds)
+try {
+  const cardTable = new CardTable(numberOfPlayers)
+  cardTable.playRounds(numberOfRounds)
+} catch (error) {
+  console.error(error.message)
+  process.exitCode = 1
+
+  if (error.message === 'The deck is empty!') {
+    process.exitCode = 28
+    console.log('exitcode 28')
+  }
+}
