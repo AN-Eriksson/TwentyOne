@@ -108,7 +108,7 @@ export class CardTable {
    */
   playOut (dealer, player) {
     /**
-     * Function to refill the deck if it only has one card left.
+     * Refills the deck from the discard pile if it only has one card left, and shuffles the deck.
      */
     const handleDeckRefill = () => {
       if (this.#deck.toString().split(' ').length === 1) {
@@ -118,15 +118,17 @@ export class CardTable {
       }
     }
 
-    // Flag to determine if the dealer should hit. No need to hit if player is busted or has a natural win.
+    // Flag to determine if the dealer should hit. Default is true.
     let dealerShouldHit = true
+
+    // Player hits until they can't hit anymore, and then it is the dealers turn if the player hasn't busted or won naturally.
 
     while (player.canHit) {
       handleDeckRefill()
       player.addToHand(this.deal())
 
       if (player.isBusted || player.isNaturalWinner) {
-        dealerShouldHit = false
+        dealerShouldHit = false // No need to hit if player is busted or has a natural win.
         break
       }
     }
@@ -158,13 +160,6 @@ export class CardTable {
 
       // Every player gets a first card
       this.#players.forEach(player => {
-        // If the deck only has one card left, refill it with the discard pile and shuffle it
-        if (this.#deck.toString().split(' ').length === 1) {
-          const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
-          this.#deck.add(cardsToAdd)
-          this.#deck.shuffle()
-        }
-
         player.addToHand(this.deal())
       })
 
