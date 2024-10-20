@@ -49,12 +49,13 @@ export class CardTable {
    * @param {number} numberOfPlayers - The number of players at the table.
    */
   constructor (numberOfPlayers = 3) {
-    this.#dealer = new Player('Dealer', 16)
+    // Dealer standValue ranges from 14 to 17 inclusive.
+    this.#dealer = new Player('Dealer', Math.floor(Math.random() * (17 - 14 + 1) + 14))
     this.#deck = new Deck()
     this.#discardPile = []
     this.#players = []
 
-    // Add players to the table with random stand values ranging from 8 to 18.
+    // Add players to the table with random stand values ranging from 8 to 18 inclusive.
     for (let i = 0; i < numberOfPlayers; i++) {
       this.#players.push(new Player(`Player${i + 1}`, Math.floor(Math.random() * (18 - 8 + 1) + 8)))
     }
@@ -141,7 +142,7 @@ export class CardTable {
    * @param {number} numberOfRounds - The number of rounds to play.
    */
   playRounds (numberOfRounds = 3) {
-    this.#deck.shuffle() //////////////////////////////////?TESTKOD
+    this.#deck.shuffle() /// ///////////////////////////////?TESTKOD
     for (let i = 0; i < numberOfRounds; i++) {
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')
