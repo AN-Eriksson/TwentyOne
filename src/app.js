@@ -9,10 +9,58 @@
 
 import { CardTable } from './CardTable.js'
 
+// Argument validation functions
+
+/**
+ * Validate the number of players provided as an argument.
+ *
+ * @param {*} argNumberOfPlayers - The argument provided
+ * @returns {number|undefined} - The number of players or undefined if no argument was provided.
+ * @throws {TypeError} - If the number of players is not an integer.
+ * @throws {RangeError} - If the number of players is not between 1 and 7 inclusive, or exactly 52.
+ */
+function validateNumberOfPlayers (argNumberOfPlayers) {
+  // If an argument is provided run validation
+  if (argNumberOfPlayers !== undefined) {
+    // Check if the number of players is an integer
+    if (!Number.isInteger(argNumberOfPlayers)) {
+      throw new TypeError('Number of players must be an integer!')
+
+      // Check if the number of players is between 1 and 7 inclusive
+    } else if ((argNumberOfPlayers < 1 || argNumberOfPlayers > 7) && argNumberOfPlayers !== 52) {
+      throw new RangeError('Number of players must be between 1 and 7, or exactly 52!')
+    }
+  }
+  return argNumberOfPlayers
+}
+
+/**
+ * Validate the number of rounds provided as an argument.
+ *
+ * @param {*} argNumberOfRounds - The argument provided
+ * @returns {number|undefined} - The number of rounds or undefined if no argument was provided.
+ * @throws {TypeError} - If the number of rounds is not an integer.
+ * @throws {RangeError} - If the number of rounds is not between 1 and 5 inclusive.
+ */
+function validateNumberOfRounds (argNumberOfRounds) {
+  // If an argument is provided run validation
+  if (argNumberOfRounds !== undefined) {
+    // Check if the number of rounds is an integer
+    if (!Number.isInteger(argNumberOfRounds)) {
+      throw new TypeError('Number of rounds must be an integer!')
+
+      // Check if the number of rounds is between 1 and 5 inclusive
+    } else if (argNumberOfRounds < 1 || argNumberOfRounds > 5) {
+      throw new RangeError('Number of rounds must be between 1 and 5!')
+    }
+  }
+  return argNumberOfRounds
+}
+
 // Handle command line arguments
 const args = process.argv.slice(2)
 
-// If arguments are provided, convert them to numbers
+// If arguments are provided, convert them to numbers otherwise keep them as undefined
 let argNumberOfRounds = args[0]
 let argNumberOfPlayers = args[1]
 if (argNumberOfRounds !== undefined) {
@@ -36,50 +84,9 @@ try {
 
   if (error.message === 'The deck is empty!') {
     process.exitCode = 28
-  } else if (error.message === 'Number of rounds must be an integer' || error.message === 'Number of rounds must be between 1 and 5') {
+  } else if (error.message === 'Number of rounds must be an integer!' || error.message === 'Number of rounds must be between 1 and 5!') {
     process.exitCode = 26
-  } else if (error.message === 'Number of players must be an integer' || error.message === 'Number of players must be between 1 and 7, or exactly 52') {
+  } else if (error.message === 'Number of players must be an integer!' || error.message === 'Number of players must be between 1 and 7, or exactly 52!') {
     process.exitCode = 27
   }
-}
-
-// Functions
-
-/**
- * Validate the number of players provided as an argument.
- * @param {*} argNumberOfPlayers - The argument provided
- * @returns {number} - The number of players 
- */
-function validateNumberOfPlayers (argNumberOfPlayers) {
-  // If an argument is provided run validation
-  if (argNumberOfPlayers !== undefined) {
-    // Check if the number of players is an integer
-    if (!Number.isInteger(argNumberOfPlayers)) {
-      throw new TypeError('Number of players must be an integer')
-
-      // Check if the number of players is between 1 and 7 inclusive
-    } else if ((argNumberOfPlayers < 1 || argNumberOfPlayers > 7) && argNumberOfPlayers !== 52) {
-      throw new RangeError('Number of players must be between 1 and 7, or exactly 52')
-    }
-  }
-  return argNumberOfPlayers
-}
-
-/**
- * Validate the number of rounds provided as an argument.
- * @param {* }argNumberOfRounds - The argument provided
- */
-function validateNumberOfRounds (argNumberOfRounds) {
-  // If an argument is provided run validation
-  if (argNumberOfRounds !== undefined) {
-    // Check if the number of rounds is an integer
-    if (!Number.isInteger(argNumberOfRounds)) {
-      throw new TypeError('Number of rounds must be an integer')
-
-      // Check if the number of rounds is between 1 and 5 inclusive
-    } else if (argNumberOfRounds < 1 || argNumberOfRounds > 5) {
-      throw new RangeError('Number of rounds must be between 1 and 5')
-    }
-  }
-  return argNumberOfRounds
 }
