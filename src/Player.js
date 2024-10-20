@@ -54,6 +54,10 @@ export class Player {
    * @returns {boolean} - True if the player can hit, otherwise False.
    */
   get canHit () {
+    // If the player has less than two cards, the player must hit.
+    if (this.#hand.length < 2) {
+      return true
+    }
     return this.valueOf() < this.#standValue
   }
 
@@ -135,7 +139,7 @@ export class Player {
     const handValueBigAce = handValueDefaultAce + 13
 
     if (hasAce) {
-      // If the hand value with Ace counted as 14 is less than or equal to 21 and greater than the stand value, return that value instead.
+      // If the hand value with Ace counted as 14 does not bust the player and is higher than the stand value, return that value.
       if (handValueBigAce <= 21 && handValueBigAce > this.#standValue) {
         return handValueBigAce
       }

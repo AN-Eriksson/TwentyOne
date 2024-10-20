@@ -151,10 +151,17 @@ export class CardTable {
    * @param {number} numberOfRounds - The number of rounds to play.
    */
   playRounds (numberOfRounds = 1) {
-    // Shuffle the deck before starting the rounds
-    this.#deck.shuffle()
-
     for (let i = 0; i < numberOfRounds; i++) {
+      // Before starting the new round empty the discard pile if not empty, add it to the deck and shuffle.
+      if (this.#discardPile.length > 0) {
+        const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
+        this.#deck.add(cardsToAdd)
+        this.#deck.shuffle()
+      } else {
+        // If the discard pile is empty, just shuffle the deck (first round)
+        this.#deck.shuffle()
+      }
+
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')
 
