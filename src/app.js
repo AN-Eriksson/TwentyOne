@@ -34,8 +34,23 @@ const args = process.argv.slice(2)
 // rundor 1-5
 // spelare 1-7, samt 52
 
-const numberOfRounds = args[0]
-const numberOfPlayers = args[1]
+// Convert argument from string to number
+const numberOfRounds = Number(args[0])
+
+// Check if the number of rounds is provided or if the number of rounds is 0
+if (numberOfRounds || numberOfRounds === 0) {
+  // Check if the number of rounds is an integer
+  if (!Number.isInteger(numberOfRounds)) {
+    throw new TypeError('Number of rounds must be an integer')
+
+    // Check if the number of rounds is between 1 and 5 inclusive
+  } else if (numberOfRounds < 1 || numberOfRounds > 5) {
+    throw new RangeError('Number of rounds must be between 1 and 5')
+  }
+}
+
+// Convert argument from string to number
+const numberOfPlayers = Number(args[1])
 
 const cardTable = new CardTable(numberOfPlayers)
 
