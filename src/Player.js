@@ -126,14 +126,16 @@ export class Player {
    * @returns {number} - The value of the players hand.
    */
   valueOf () {
-    // Check if the hand contains an ace.
-    const hasAce = this.#hand.some(card => card.rank === 1)
     const handValueDefaultAce = this.#hand.reduce((accumulator, currentValue) => accumulator + currentValue, 0)
 
-    // Try counting one of the aces as 14. Better hand? Return that value.
+    // Check if the hand contains an ace. 
+    const hasAce = this.#hand.some(card => card.rank === 1)
+
+    // Try counting one of the aces as 14.
     const handValueBigAce = handValueDefaultAce + 13
 
     if (hasAce) {
+      // If the hand value with Ace counted as 14 is less than or equal to 21 and greater than the stand value, return that value instead.
       if (handValueBigAce <= 21 && handValueBigAce > this.#standValue) {
         return handValueBigAce
       }
