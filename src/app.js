@@ -30,27 +30,39 @@ import { CardTable } from './CardTable.js'
 // Handle command line arguments
 const args = process.argv.slice(2)
 
-// [rundor, spelare] = args
-// rundor 1-5
-// spelare 1-7, samt 52
-
 // Convert argument from string to number
-const numberOfRounds = Number(args[0])
+const argNumberOfRounds = Number(args[0])
+let numberOfRounds = 1
 
 // Check if the number of rounds is provided or if the number of rounds is 0
-if (numberOfRounds || numberOfRounds === 0) {
+if (argNumberOfRounds || argNumberOfRounds === 0) {
   // Check if the number of rounds is an integer
-  if (!Number.isInteger(numberOfRounds)) {
+  if (!Number.isInteger(argNumberOfRounds)) {
     throw new TypeError('Number of rounds must be an integer')
 
     // Check if the number of rounds is between 1 and 5 inclusive
-  } else if (numberOfRounds < 1 || numberOfRounds > 5) {
+  } else if (argNumberOfRounds < 1 || argNumberOfRounds > 5) {
     throw new RangeError('Number of rounds must be between 1 and 5')
   }
+  numberOfRounds = argNumberOfRounds
 }
 
 // Convert argument from string to number
-const numberOfPlayers = Number(args[1])
+const argNumberOfPlayers = Number(args[1])
+let numberOfPlayers = 3
+
+// Check if the number of players is provided or if the number of players is 0
+if (argNumberOfPlayers || argNumberOfPlayers === 0) {
+  // Check if the number of players is an integer
+  if (!Number.isInteger(argNumberOfPlayers)) {
+    throw new TypeError('Number of players must be an integer')
+
+    // Check if the number of players is between 1 and 7 inclusive
+  } else if ((argNumberOfPlayers < 1 || argNumberOfPlayers > 7) && argNumberOfPlayers !== 52) {
+    throw new RangeError('Number of players must be between 1 and 7, or exactly 52')
+  }
+  numberOfPlayers = argNumberOfPlayers
+}
 
 const cardTable = new CardTable(numberOfPlayers)
 
