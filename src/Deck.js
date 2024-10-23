@@ -47,7 +47,7 @@ export class Deck {
   /**
    * Deals the top/last card from the deck.
    *
-   * @returns {PlayingCard} - The top/last card from the deck
+   * @returns {PlayingCard} - The top/last card from the deck.
    */
   deal () {
     return this.#playingCards.pop()

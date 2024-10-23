@@ -83,7 +83,7 @@ try {
   console.error(error.message)
   process.exitCode = 1
 
-  // Set exit codes for specific errors
+  // Set exit codes for specific errors based on the error message thrown
   if (error.message === 'The deck is empty!') {
     process.exitCode = 28
   } else if (error.message === 'Number of rounds must be an integer!' || error.message === 'Number of rounds must be between 1 and 5!') {

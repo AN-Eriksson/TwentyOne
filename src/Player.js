@@ -38,7 +38,7 @@ export class Player {
    * Initializes a new instance of the Player class.
    *
    * @param {string} nickname - The players nickname.
-   * @param {number} [standValue=14] - The value at which the player stands. Defaults to 14.
+   * @param {number} [standValue = 14] - The value at which the player stands. Defaults to 14.
    */
   constructor (nickname, standValue = 14) {
     this.#nickname = nickname
@@ -71,7 +71,7 @@ export class Player {
   }
 
   /**
-   * Checks if the player is a natural winner. For a natural win the player must have a hand value of 21 or have a * hand with 5 cards without being busted.
+   * Checks if the player is a natural winner. For a natural win the player must have a hand value of 21 or have a hand with 5 cards without being busted.
    *
    * @returns {boolean} - True if the player is a natural winner, otherwise False.
    */

@@ -46,7 +46,7 @@ export class CardTable {
   /**
    * Initializes a new instance of the CardTable class.
    *
-   * @param {number} numberOfPlayers - The number of players at the table.
+   * @param {number} [numberOfPlayers = 3] - The number of players at the table. Default is 3.
    */
   constructor (numberOfPlayers = 3) {
     // Dealer standValue ranges from 14 to 17 inclusive.
@@ -59,8 +59,6 @@ export class CardTable {
     for (let i = 0; i < numberOfPlayers; i++) {
       this.#players.push(new Player(`Player${i + 1}`, Math.floor(Math.random() * (18 - 8 + 1) + 8)))
     }
-
-    Math.floor(Math.random() * (18 - 8 + 1) + 8)
   }
 
   /**
@@ -92,7 +90,7 @@ export class CardTable {
   deal () {
     const dealtCard = this.#deck.deal()
 
-    // If the deck is empty, throw an error
+    // If the deck is empty deal() returns undefined so an error is thrown.
     if (!dealtCard) {
       throw new Error('The deck is empty!')
     }
@@ -148,7 +146,7 @@ export class CardTable {
   /**
    * Plays a number of rounds.
    *
-   * @param {number} numberOfRounds - The number of rounds to play.
+   * @param {number} [numberOfRounds = 1] - The number of rounds to play. Default is 1.
    */
   playRounds (numberOfRounds = 1) {
     for (let i = 0; i < numberOfRounds; i++) {
