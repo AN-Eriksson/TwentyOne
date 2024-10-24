@@ -88,6 +88,13 @@ export class CardTable {
    * @returns {PlayingCard} - The card that was dealt.
    */
   deal () {
+    // Refill the deck from the discard pile if it only has one card left, and shuffle the deck before dealing.
+    if (this.#deck.toString().split(' ').length === 1) {
+      const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
+      this.#deck.add(cardsToAdd)
+      this.#deck.shuffle()
+    }
+
     const dealtCard = this.#deck.deal()
 
     // If the deck is empty deal() returns undefined so an error is thrown.
@@ -105,24 +112,12 @@ export class CardTable {
    * @param {Player} player - The Player.
    */
   playOut (dealer, player) {
-    /**
-     * Refills the deck from the discard pile if it only has one card left, and shuffles the deck.
-     */
-    const handleDeckRefill = () => {
-      if (this.#deck.toString().split(' ').length === 1) {
-        const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
-        this.#deck.add(cardsToAdd)
-        this.#deck.shuffle()
-      }
-    }
-
     // Flag to determine if the dealer should hit. Default is true.
     let dealerShouldHit = true
 
     // Player hits until they can't hit anymore, and then it is the dealers turn if the player hasn't busted or won naturally.
 
     while (player.canHit) {
-      handleDeckRefill()
       player.addToHand(this.deal())
 
       if (player.isBusted || player.isNaturalWinner) {
@@ -133,7 +128,6 @@ export class CardTable {
 
     if (dealerShouldHit) {
       while (dealer.canHit) {
-        handleDeckRefill()
         dealer.addToHand(this.deal())
 
         if (dealer.isBusted || dealer.isNaturalWinner) {
@@ -144,22 +138,12 @@ export class CardTable {
   }
 
   /**
-   * Plays a number of rounds.
+   * Plays a number of rounds and prints the result.
    *
    * @param {number} [numberOfRounds = 1] - The number of rounds to play. Default is 1.
    */
   playRounds (numberOfRounds = 1) {
     for (let i = 0; i < numberOfRounds; i++) {
-      // Before starting the new round empty the discard pile if not empty, add it to the deck and shuffle.
-      if (this.#discardPile.length > 0) {
-        const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
-        this.#deck.add(cardsToAdd)
-        this.#deck.shuffle()
-      } else {
-        // If the discard pile is empty, just shuffle the deck (first round)
-        this.#deck.shuffle()
-      }
-
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')
 
