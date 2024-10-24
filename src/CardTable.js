@@ -152,11 +152,11 @@ export class CardTable {
         player.addToHand(this.deal())
       })
 
-      // Each player in turn plays against the dealer
+      // Each player in turn plays against the dealer.
       this.#players.forEach(player => {
         this.playOut(this.#dealer, player)
 
-        // Decide who wins
+        // Decide who wins.
         let winner
 
         if (player.isNaturalWinner) {
@@ -169,13 +169,13 @@ export class CardTable {
           winner = this.#dealer
         }
 
-        // If no one has won naturally or busted, compare the hands
+        // If no one has won naturally or busted, compare the hands.
 
         if (!winner) {
           winner = this.compareHands(this.#dealer, player)
         }
 
-        // Format and print the result
+        // Format and print the result.
 
         let playerReturnString = player.toString()
         let dealerReturnString = this.#dealer.toString()
@@ -192,7 +192,7 @@ export class CardTable {
         console.log(dealerReturnString)
         console.log(`Winner: ${winner.nickname}`)
 
-        // Discard the hands
+        // Discard the hands.
         this.#discardPile.push(...player.discardHand())
         this.#discardPile.push(...this.#dealer.discardHand())
 
