@@ -135,10 +135,9 @@ export class Player {
     // Check if the hand contains an ace.
     const hasAce = this.#hand.some(card => card.rank === 1)
 
-    // Try counting one of the aces as 14.
-    const handValueBigAce = handValueDefaultAce + 13
-
     if (hasAce) {
+      // Try counting one of the aces as 14.
+      const handValueBigAce = handValueDefaultAce + 13
       // If the hand value with Ace counted as 14 does not bust the player and is higher than the stand value, return that value.
       if (handValueBigAce <= 21 && handValueBigAce > this.#standValue) {
         return handValueBigAce
