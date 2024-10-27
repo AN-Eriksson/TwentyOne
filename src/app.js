@@ -76,6 +76,9 @@ try {
   const numberOfRounds = validateNumberOfRounds(argNumberOfRounds)
   const numberOfPlayers = validateNumberOfPlayers(argNumberOfPlayers)
 
+  // Set default process exit code.
+  process.exitCode = 0
+
   // Create a new CardTable and start the game.
   const cardTable = new CardTable(numberOfPlayers)
   cardTable.playRounds(numberOfRounds)
@@ -92,3 +95,6 @@ try {
     process.exitCode = 27
   }
 }
+
+// Print the exit code.
+console.log(`Process exit code: ${process.exitCode}`)
