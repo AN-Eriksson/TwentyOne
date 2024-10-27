@@ -159,13 +159,9 @@ export class CardTable {
         // Decide who wins.
         let winner
 
-        if (player.isNaturalWinner) {
+        if (player.isNaturalWinner || this.#dealer.isBusted) {
           winner = player
-        } else if (player.isBusted) {
-          winner = this.#dealer
-        } else if (this.#dealer.isBusted) {
-          winner = player
-        } else if (this.#dealer.isNaturalWinner) {
+        } else if (this.#dealer.isNaturalWinner || player.isBusted) {
           winner = this.#dealer
         }
 
