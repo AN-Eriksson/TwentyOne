@@ -89,7 +89,7 @@ export class CardTable {
    */
   deal () {
     // Refill the deck from the discard pile if it only has one card left, and shuffle the deck before dealing.
-    if (this.#deck.toString().split(' ').length === 1) {
+    if (this.#deck.count === 1) {
       const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
       this.#deck.add(cardsToAdd)
       this.#deck.shuffle()
