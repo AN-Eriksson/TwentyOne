@@ -34,6 +34,15 @@ export class Deck {
   }
 
   /**
+   * Gets the number of playing cards in the deck.
+   *
+   * @returns {number} The number of playing cards in the deck.
+   */
+  get count () {
+    return this.#playingCards.length
+  }
+
+  /**
    * Adds playing cards to the deck.
    *
    * @param {PlayingCard[]} cards - The playing cards to add to the deck.
