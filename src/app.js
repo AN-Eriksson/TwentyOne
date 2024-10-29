@@ -9,54 +9,6 @@
 
 import { CardTable } from './CardTable.js'
 
-// Argument validation functions
-
-/**
- * Validate the number of players provided as an argument.
- *
- * @param {*} argNumberOfPlayers - The argument provided
- * @returns {number|undefined} - The number of players or undefined if no argument was provided.
- * @throws {TypeError} - If the number of players is not an integer.
- * @throws {RangeError} - If the number of players is not between 1 and 7 inclusive, or exactly 52.
- */
-function validateNumberOfPlayers (argNumberOfPlayers) {
-  // If an argument is provided run validation.
-  if (argNumberOfPlayers !== undefined) {
-    // Check if the number of players is an integer.
-    if (!Number.isInteger(argNumberOfPlayers)) {
-      throw new TypeError('Number of players must be an integer!')
-
-      // Check if the number of players is between 1 and 7 inclusive.
-    } else if ((argNumberOfPlayers < 1 || argNumberOfPlayers > 7) && argNumberOfPlayers !== 52) {
-      throw new RangeError('Number of players must be between 1 and 7, or exactly 52!')
-    }
-  }
-  return argNumberOfPlayers
-}
-
-/**
- * Validate the number of rounds provided as an argument.
- *
- * @param {*} argNumberOfRounds - The argument provided
- * @returns {number|undefined} - The number of rounds or undefined if no argument was provided.
- * @throws {TypeError} - If the number of rounds is not an integer.
- * @throws {RangeError} - If the number of rounds is not between 1 and 5 inclusive.
- */
-function validateNumberOfRounds (argNumberOfRounds) {
-  // If an argument is provided run validation.
-  if (argNumberOfRounds !== undefined) {
-    // Check if the number of rounds is an integer.
-    if (!Number.isInteger(argNumberOfRounds)) {
-      throw new TypeError('Number of rounds must be an integer!')
-
-      // Check if the number of rounds is between 1 and 5 inclusive.
-    } else if (argNumberOfRounds < 1 || argNumberOfRounds > 5) {
-      throw new RangeError('Number of rounds must be between 1 and 5!')
-    }
-  }
-  return argNumberOfRounds
-}
-
 // Handle command line arguments.
 const args = process.argv.slice(2)
 
@@ -72,16 +24,12 @@ if (argNumberOfPlayers !== undefined) {
 }
 
 try {
-  // Validate the number of rounds and players.
-  const numberOfRounds = validateNumberOfRounds(argNumberOfRounds)
-  const numberOfPlayers = validateNumberOfPlayers(argNumberOfPlayers)
-
   // Set default process exit code.
   process.exitCode = 0
 
   // Create a new CardTable and start the game.
-  const cardTable = new CardTable(numberOfPlayers)
-  cardTable.playRounds(numberOfRounds)
+  const cardTable = new CardTable(argNumberOfPlayers)
+  cardTable.playRounds(argNumberOfRounds)
 } catch (error) {
   console.error(error.message)
   process.exitCode = 1

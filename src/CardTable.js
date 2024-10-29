@@ -47,8 +47,21 @@ export class CardTable {
    * Initializes a new instance of the CardTable class.
    *
    * @param {number} [numberOfPlayers = 3] - The number of players at the table. Default is 3.
+   * @throws {TypeError} - If the number of players is not an integer.
+   * @throws {RangeError} - If the number of players is not between 1 and 7 inclusive, or exactly 52.
    */
   constructor (numberOfPlayers = 3) {
+    // If an argument is provided run validation.
+    // Check if the number of players is an integer, between 1 and 7 inclusive, or exactly 52.
+
+    if (numberOfPlayers !== undefined) {
+      if (!Number.isInteger(numberOfPlayers)) {
+        throw new TypeError('Number of players must be an integer!')
+      } else if ((numberOfPlayers < 1 || numberOfPlayers > 7) && numberOfPlayers !== 52) {
+        throw new RangeError('Number of players must be between 1 and 7, or exactly 52!')
+      }
+    }
+
     // Dealer standValue ranges from 14 to 17 inclusive.
     this.#dealer = new Player('Dealer', Math.floor(Math.random() * (17 - 14 + 1) + 14))
     this.#deck = new Deck()
@@ -85,6 +98,7 @@ export class CardTable {
   /**
    * Deals a card.
    *
+   * @throws {Error} - If the deck is empty
    * @returns {PlayingCard} - The card that was dealt.
    */
   deal () {
@@ -110,6 +124,7 @@ export class CardTable {
    *
    * @param {Player} dealer - The dealer.
    * @param {Player} player - The Player.
+   * @throws {Error} - If the deck is empty
    */
   playOut (dealer, player) {
     // Flag to determine if the dealer should hit. Default is true.
@@ -141,8 +156,22 @@ export class CardTable {
    * Plays a number of rounds and prints the result.
    *
    * @param {number} [numberOfRounds = 1] - The number of rounds to play. Default is 1.
+   * @throws {TypeError} - If the number of rounds is not an integer.
+   * @throws {RangeError} - If the number of rounds is not between 1 and 5 inclusive.
+   * @throws {Error} - If the deck is empty
    */
   playRounds (numberOfRounds = 1) {
+    // If an argument is provided run validation.
+    // Check if the number of rounds is an integer and between 1 and 5 inclusive.
+
+    if (numberOfRounds !== undefined) {
+      if (!Number.isInteger(numberOfRounds)) {
+        throw new TypeError('Number of rounds must be an integer!')
+      } else if (numberOfRounds < 1 || numberOfRounds > 5) {
+        throw new RangeError('Number of rounds must be between 1 and 5!')
+      }
+    }
+
     for (let i = 0; i < numberOfRounds; i++) {
       console.log(`Round #${i + 1}`)
       console.log('-----------------------')
