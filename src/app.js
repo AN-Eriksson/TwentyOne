@@ -10,9 +10,9 @@
 import { CardTable } from './CardTable.js'
 
 // Handle command line arguments.
+// If arguments are provided, convert them to numbers otherwise keep them as undefined.
 const args = process.argv.slice(2)
 
-// If arguments are provided, convert them to numbers otherwise keep them as undefined.
 let argNumberOfRounds = args[0]
 let argNumberOfPlayers = args[1]
 if (argNumberOfRounds !== undefined) {
