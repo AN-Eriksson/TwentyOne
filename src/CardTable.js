@@ -82,17 +82,9 @@ export class CardTable {
    * @returns {Player} - The winner.
    */
   compareHands (dealer, player) {
-    const dealerValue = dealer.valueOf()
-    const playerValue = player.valueOf()
-    let winner
-
     // Player wins if they have a higher hand value than the dealer. Dealer wins a draw.
-    if (playerValue > dealerValue) {
-      winner = player
-    } else {
-      winner = dealer
-    }
-    return winner
+
+    return player.valueOf() > dealer.valueOf() ? player : dealer
   }
 
   /**
