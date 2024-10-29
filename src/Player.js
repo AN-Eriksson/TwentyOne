@@ -39,8 +39,26 @@ export class Player {
    *
    * @param {string} nickname - The players nickname.
    * @param {number} [standValue = 14] - The value at which the player stands. Defaults to 14.
+   * @throws {TypeError} - If the nickname is not a string.
+   * @throws {TypeError} - If the standValue is not an integer.
+   * @throws {RangeError} - If the standValue is not between 8 and 18 inclusive.
    */
   constructor (nickname, standValue = 14) {
+    if (typeof nickname !== 'string') {
+      throw new TypeError('The nickname must be a string.')
+    }
+
+    // If an argument is provided run validation.
+    // Check if the number of players is an integer, between 1 and 7 inclusive, or exactly 52.
+
+    if (standValue !== undefined) {
+      if (!Number.isInteger(standValue)) {
+        throw new TypeError('standValue must be an integer!')
+      } else if (standValue < 8 || standValue > 18) {
+        throw new RangeError('standValue must be between 8 and 18!')
+      }
+    }
+
     this.#nickname = nickname
     this.#standValue = standValue
     this.#hand = []
