@@ -42,7 +42,7 @@ try {
   } else if (error.message === 'Number of players must be an integer!' || error.message === 'Number of players must be between 1 and 7, or exactly 52!') {
     process.exitCode = 27
   }
+} finally {
+  // Print the exit code.
+  console.log(`Process exit code: ${process.exitCode}`)
 }
-
-// Print the exit code.
-console.log(`Process exit code: ${process.exitCode}`)
