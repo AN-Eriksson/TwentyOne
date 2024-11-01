@@ -81,7 +81,7 @@ export class CardTable {
    * @param {Player} player - The Player.
    * @returns {Player} - The winner.
    */
-  compareHands (dealer, player) {
+  #compareHands (dealer, player) {
     // Player wins if they have a higher hand value than the dealer. Dealer wins a draw.
 
     return player.valueOf() > dealer.valueOf() ? player : dealer
@@ -93,7 +93,7 @@ export class CardTable {
    * @throws {Error} - If the deck is empty
    * @returns {PlayingCard} - The card that was dealt.
    */
-  deal () {
+  #deal () {
     // Refill the deck from the discard pile if it only has one card left, and shuffle the deck before dealing.
     if (this.#deck.count === 1) {
       const cardsToAdd = this.#discardPile.splice(0, this.#discardPile.length)
@@ -118,14 +118,14 @@ export class CardTable {
    * @param {Player} player - The Player.
    * @throws {Error} - If the deck is empty
    */
-  playOut (dealer, player) {
+  #playOut (dealer, player) {
     // Flag to determine if the dealer should hit. Default is true.
     let dealerShouldHit = true
 
     // Player hits until they can't hit anymore, and then it is the dealers turn if the player hasn't busted or won naturally.
 
     while (player.canHit) {
-      player.addToHand(this.deal())
+      player.addToHand(this.#deal())
 
       if (player.isBusted || player.isNaturalWinner) {
         dealerShouldHit = false // No need to hit if player is busted or has a natural win.
@@ -135,7 +135,7 @@ export class CardTable {
 
     if (dealerShouldHit) {
       while (dealer.canHit) {
-        dealer.addToHand(this.deal())
+        dealer.addToHand(this.#deal())
 
         if (dealer.isBusted || dealer.isNaturalWinner) {
           break
@@ -170,12 +170,12 @@ export class CardTable {
 
       // Every player gets a first card
       this.#players.forEach(player => {
-        player.addToHand(this.deal())
+        player.addToHand(this.#deal())
       })
 
       // Each player in turn plays against the dealer.
       this.#players.forEach(player => {
-        this.playOut(this.#dealer, player)
+        this.#playOut(this.#dealer, player)
 
         // Decide who wins.
         let winner
@@ -189,7 +189,7 @@ export class CardTable {
         // If no one has won naturally or busted, compare the hands.
 
         if (!winner) {
-          winner = this.compareHands(this.#dealer, player)
+          winner = this.#compareHands(this.#dealer, player)
         }
 
         // Format and print the result.
